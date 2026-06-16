@@ -1,0 +1,88 @@
+.stepper-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* ── Progress track ── */
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 40px;
+}
+
+.node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.3);
+  transition: all 0.35s ease;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.node.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #000;
+  box-shadow: 0 0 28px rgba(245, 158, 11, 0.55);
+}
+
+.node.done {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+  font-size: 18px;
+}
+
+.line {
+  width: 100px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.35s ease;
+  flex-shrink: 0;
+}
+
+.line.filled {
+  background: #10b981;
+}
+
+/* ── Labels ── */
+.labels {
+  display: flex;
+  gap: 0;
+  margin-top: 10px;
+  width: calc(3 * 44px + 2 * 100px);
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.25);
+  transition: color 0.35s ease;
+  width: 44px;
+  text-align: center;
+}
+
+.lbl.active { color: #f59e0b; }
+.lbl.done   { color: #10b981; }
+
+/* ── Step body ── */
+.step-body {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 24px 40px;
+}

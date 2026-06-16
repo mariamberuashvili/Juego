@@ -1,0 +1,52 @@
+<div class="room-page">
+  <div class="card">
+    <button class="back-home" (click)="goBack()">← Volver</button>
+
+    @if (view === 'menu') {
+      <h2 class="card-title">Jugar Online</h2>
+      <p class="card-sub">¿Qué quieres hacer?</p>
+      <div class="options">
+        <button class="opt-btn opt-create" (click)="createRoom()">
+          <span class="opt-icon">🏠</span>
+          <span class="opt-label">Crear Sala</span>
+          <span class="opt-desc">Invita a un amigo con tu código</span>
+        </button>
+        <button class="opt-btn opt-join" (click)="view = 'join'">
+          <span class="opt-icon">🔑</span>
+          <span class="opt-label">Unirse a Sala</span>
+          <span class="opt-desc">Ingresa el código de tu amigo</span>
+        </button>
+      </div>
+    }
+
+    @if (view === 'create') {
+      <h2 class="card-title">Sala Creada</h2>
+      <p class="card-sub">Comparte este código con tu amigo</p>
+      <div class="code-display">
+        <span class="code-text">{{ roomCode }}</span>
+        <button class="copy-btn" (click)="copyCode()">
+          {{ copied ? '✓ Copiado' : '📋 Copiar' }}
+        </button>
+      </div>
+      <p class="hint">Tu amigo debe ingresar este código en "Unirse a Sala"</p>
+      <button class="enter-btn" (click)="enterRoom()">Entrar a la Sala →</button>
+    }
+
+    @if (view === 'join') {
+      <h2 class="card-title">Unirse a Sala</h2>
+      <p class="card-sub">Ingresa el código de tu amigo</p>
+      <div class="join-form">
+        <input
+          class="code-input"
+          [(ngModel)]="joinCode"
+          placeholder="Ej: AB3X9Z"
+          maxlength="6"
+          (keydown.enter)="joinRoom()"
+        />
+        <button class="enter-btn" (click)="joinRoom()" [disabled]="!joinCode.trim()">
+          Unirse →
+        </button>
+      </div>
+    }
+  </div>
+</div>

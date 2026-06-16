@@ -1,0 +1,35 @@
+<div class="stepper-shell">
+
+  <!-- Progress track -->
+  <div class="track">
+    @for (step of steps; track $index; let i = $index; let last = $last) {
+      <div
+        class="node"
+        [class.active]="selectedIndex === i"
+        [class.done]="selectedIndex > i"
+        (click)="selectedIndex > i && goTo(i)"
+        [style.cursor]="selectedIndex > i ? 'pointer' : 'default'"
+      >
+        @if (selectedIndex > i) { ✓ } @else { {{ i + 1 }} }
+      </div>
+      @if (!last) {
+        <div class="line" [class.filled]="selectedIndex > i"></div>
+      }
+    }
+  </div>
+
+  <!-- Labels -->
+  <div class="labels">
+    @for (step of steps; track $index; let i = $index) {
+      <span class="lbl" [class.active]="selectedIndex === i" [class.done]="selectedIndex > i">
+        {{ step.label }}
+      </span>
+    }
+  </div>
+
+  <!-- Active step content -->
+  <div class="step-body">
+    <ng-container [ngTemplateOutlet]="selected?.content ?? null" />
+  </div>
+
+</div>

@@ -1,0 +1,105 @@
+<div class="game-page">
+
+  <!-- Overlay: connecting -->
+  @if (state === 'connecting') {
+    <div class="overlay">
+      <div class="spinner"></div>
+      <p class="overlay-text">Conectando...</p>
+    </div>
+  }
+
+  <!-- Overlay: waiting for opponent -->
+  @if (state === 'waiting') {
+    <div class="overlay">
+      <h2 class="overlay-title">Esperando oponente</h2>
+      <div class="code-box">
+        <span class="code-label">Código de sala</span>
+        <span class="code-value">{{ roomId }}</span>
+      </div>
+      <div class="spinner"></div>
+      <p class="overlay-hint">Comparte el código con tu amigo</p>
+    </div>
+  }
+
+  <!-- Overlay: backend error -->
+  @if (state === 'error') {
+    <div class="overlay">
+      <div class="error-icon">⚠️</div>
+      <h2 class="overlay-title">Sin conexión al servidor</h2>
+      <p class="overlay-hint">El backend no está corriendo. Abrí una terminal en la carpeta <strong>backend</strong> y ejecutá:</p>
+      <div class="cmd-box">venv\Scripts\uvicorn main:app --reload</div>
+      <button class="rbtn rbtn-home" (click)="goHome()">← Inicio</button>
+    </div>
+  }
+
+  <!-- Overlay: game over -->
+  @if (state === 'won' || state === 'draw' || state === 'opponent_left') {
+    <div class="overlay result-overlay">
+      @if (state === 'won') {
+        @if (winner === playerNum) {
+          <div class="result-emoji">😄</div>
+          <h2 class="overlay-title win-text">¡Ganaste!</h2>
+        } @else {
+          <div class="result-emoji">😞</div>
+          <h2 class="overlay-title lose-text">Perdiste</h2>
+        }
+      }
+      @if (state === 'draw') {
+        <div class="result-emoji">🤝</div>
+        <h2 class="overlay-title draw-text">¡Empate!</h2>
+      }
+      @if (state === 'opponent_left') {
+        <div class="result-emoji">🚪</div>
+        <h2 class="overlay-title win-text">Tu oponente se fue</h2>
+      }
+      <button class="rbtn rbtn-home" (click)="goHome()">← Inicio</button>
+    </div>
+  }
+
+  <!-- Header -->
+  <header class="game-header">
+    <button class="back-btn" (click)="goHome()">← Inicio</button>
+
+    <div class="players-bar">
+      <div class="player-chip" [class.active]="currentTurn === 1">
+        <div class="chip-ball p1"></div>
+        <span>{{ playerNum === 1 ? 'Tú' : (mode === 'ai' ? 'Tú' : 'J1') }}</span>
+      </div>
+      <span class="vs">VS</span>
+      <div class="player-chip" [class.active]="currentTurn === 2">
+        <div class="chip-ball p2"></div>
+        <span>{{ mode === 'ai' ? '🤖 IA' : (playerNum === 2 ? 'Tú' : 'J2') }}</span>
+      </div>
+    </div>
+
+    <div class="turn-badge"
+         [class.my-turn]="isMyTurn()"
+         [class.wait-turn]="!isMyTurn() && state === 'playing'">
+      @if (state === 'playing') {
+        @if (isMyTurn()) { Tu turno } @else { Esperando... }
+      }
+    </div>
+  </header>
+
+  <!-- Board 6×6 -->
+  <main class="board-area">
+    <div class="board">
+      @for (row of board; track $index; let i = $index) {
+        @for (cell of row; track $index; let j = $index) {
+          <div class="cell" [class.clickable]="canPlay(i, j)" (click)="play(i, j)">
+            <div
+              class="ball"
+              [class.p1]="cell === 1"
+              [class.p2]="cell === 2"
+              [class.empty]="cell === 0"
+              [class.winning]="winMask[i][j]"
+              [class.new-ball]="lastMove?.[0] === i && lastMove?.[1] === j"
+              [class.hover-hint]="canPlay(i, j)"
+            ></div>
+          </div>
+        }
+      }
+    </div>
+  </main>
+
+</div>
