@@ -40,7 +40,11 @@ export class Room {
   }
 
   goBack() {
-    this.view = 'menu';
-    this.joinCode = '';
+    if (this.view === 'menu') {
+      this.router.navigate(['/']);
+    } else {
+      this.view = 'menu';
+      this.joinCode = '';
+    }
   }
 }
